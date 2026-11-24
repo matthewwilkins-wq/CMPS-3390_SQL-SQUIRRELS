@@ -33,12 +33,22 @@ WHERE (Dep.DepartmentName IS NULL);
 
 --QM9.3: RIGHT-OUTER-JOIN-QUERY WITH WHERE CLAUSE:
 ----Instruction: The query must return NULL DUE TO MISMATCHING TUPLES during the outer join:
-----Description: .....................
+----Description: Return the department ID and department name for all departments without any employees.
+SELECT Dep.DepartmentId, Dep.DepartmentName, Emp.FirstName, Emp.LastName
+FROM Employees AS Emp
+RIGHT OUTER JOIN Departments AS Dep
+	ON Emp.DepartmentId = Dep.DepartmentId
+WHERE (Emp.EmployeeId IS NULL);
 
 
 --QM9.4: FULL-OUTER-JOIN-QUERY WITH WHERE CLAUSE:
 ----Instruction: The query must return NULL DUE TO MISMATCHING TUPLES from LEFT and RIGHT tables due to the outer join:
-----Description: .....................
+----Description: Return all employees without a department and all departments without any employees.
+SELECT Emp.FirstName, Emp.LastName, Dep.DepartmentId, Dep.DepartmentName
+FROM Employees AS Emp
+FULL OUTER JOIN Departments AS Dep
+	ON Emp.DepartmentId = Dep.DepartmentId
+WHERE (Emp.EmployeeId IS NULL) OR (Dep.DepartmentId IS NULL);
 
 
 --QM10.1: AGGREGATION-JOIN-QUERY WITH GROUP BY & HAVING:
