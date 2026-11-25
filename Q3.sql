@@ -52,21 +52,49 @@ WHERE (Emp.EmployeeId IS NULL) OR (Dep.DepartmentId IS NULL);
 
 
 --QM10.1: AGGREGATION-JOIN-QUERY WITH GROUP BY & HAVING:
-----Description: .....................
+----Instruction: Must use a JOIN, WHERE, GROUP BY, and HAVING clause with an aggregate function.
+----Description: Return the department ID, name, and number of employees hired after 1/1/2020 in departments with at least 2 matching employees.
 
-SELECT ...
-FROM .... JOIN ....
-WHERE ...
-GROUP BY ....
-HAVING .....
+SELECT Dep.DepartmentId, Dep.DepartmentName,
+       COUNT(Emp.EmployeeId) AS EmployeeCount
+FROM Employees AS Emp
+INNER JOIN Departments AS Dep
+    ON Emp.DepartmentId = Dep.DepartmentId
+WHERE Emp.HireDate > '2020-01-01'
+GROUP BY Dep.DepartmentId, Dep.DepartmentName
+HAVING COUNT(Emp.EmployeeId) >= 2;
 
 --QM10.2: AGGREGATION-JOIN-QUERY WITH SUB-QUERY:
-----Description: .....................
+----Instruction: Must use a JOIN, aggregate function, and subquery to filter the results.
+----Description: Return the department name and total number of employees for departments that have employees hired after 1/1/2020.
 
-
+SELECT Dep.DepartmentName,
+       COUNT(Emp.EmployeeId) AS EmployeeCount
+FROM Employees AS Emp
+INNER JOIN Departments AS Dep
+    ON Emp.DepartmentId = Dep.DepartmentId
+WHERE Dep.DepartmentId IN (
+    SELECT DepartmentId
+    FROM Employees
+    WHERE HireDate > '2020-01-01'
+)
+GROUP BY Dep.DepartmentId, Dep.DepartmentName;
 
 --QM11: WITH-QUERY:
-----Description: .....................
+----Instruction: Must use a WITH clause to create a Common Table Expression (CTE).
+----Description: Return each department's ID, name, and employee count, ordered from highest to lowest.
+
+;WITH DepartmentSummary AS (
+    SELECT Dep.DepartmentId, Dep.DepartmentName,
+           COUNT(Emp.EmployeeId) AS EmployeeCount
+    FROM Departments AS Dep
+    LEFT JOIN Employees AS Emp
+        ON Dep.DepartmentId = Emp.DepartmentId
+    GROUP BY Dep.DepartmentId, Dep.DepartmentName
+)
+SELECT *
+FROM DepartmentSummary
+ORDER BY EmployeeCount DESC;
 
 
 
